@@ -25,6 +25,16 @@
         >
           Login
         </router-link>
+          <div>
+            <i class="bi bi-list">
+              <ul class="hidden lg:flex gap-8 text-white">
+              <li><a @click.prevent="scrollToHome">Home</a></li>
+                <li><a @click.prevent="scrollToDiscover">Discover</a></li>
+            <li><a @click.prevent="scrollToAbout">About</a></li>
+        <li><a @click.prevent="scrollToGallery">Gallery</a></li>
+      </ul>
+            </i>
+          </div>
 
        
           <router-link
