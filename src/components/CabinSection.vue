@@ -95,9 +95,9 @@
                   /night
                 </span>
               </div>
-<RouterLink :to="`/details/${cabin.id}`">
-  View Details
-</RouterLink>
+               <RouterLink :to="`/details/${cabin.id}`">
+                   View Details
+               </RouterLink>
                
             </div>
 

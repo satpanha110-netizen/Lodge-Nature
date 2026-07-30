@@ -25,16 +25,28 @@
         >
           Login
         </router-link>
-          <div>
-            <i class="bi bi-list">
-              <ul class="hidden lg:flex gap-8 text-white">
-              <li><a @click.prevent="scrollToHome">Home</a></li>
-                <li><a @click.prevent="scrollToDiscover">Discover</a></li>
-            <li><a @click.prevent="scrollToAbout">About</a></li>
-        <li><a @click.prevent="scrollToGallery">Gallery</a></li>
-      </ul>
-            </i>
-          </div>
+         <div class="relative">
+
+  <!-- Hamburger Button -->
+        <button
+    class="lg:hidden text-2xl text-white"
+    @click="isOpen = !isOpen"
+  >
+    <i class="bi bi-list"></i>
+         </button>
+
+  <!-- Mobile Menu -->
+       <ul
+    v-if="isOpen"
+    class="absolute right-[-20px]  w-100  bg-gray-700 rounded-lg shadow-lg flex d-flex flex-col text-white lg:hidden"
+  >
+    <li class="p-3"><a @click.prevent="scrollToHome">Home</a></li>
+    <li class="p-3"><a @click.prevent="scrollToDiscover">Discover</a></li>
+    <li class="p-3"><a @click.prevent="scrollToAbout">About</a></li>
+    <li class="p-3"><a @click.prevent="scrollToGallery">Gallery</a></li>
+        </ul>
+
+</div>
 
        
           <router-link
@@ -58,6 +70,7 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 
 const isLogin = ref(false);
+const isOpen = ref(false);
 
 // check auth
 function checkAuth() {
